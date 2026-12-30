@@ -1,7 +1,7 @@
 # train_transfer.py
-# Φάση Α: δοκιμή αντοχής — εκπαίδευση του activity model με transfer learning
-# από το checkpoint προσβασιμότητας, με ΛΙΓΕΣ εποχές, ώστε να μετρηθεί
-# η κατανάλωση μνήμης και ο χρόνος ανά εποχή.
+# Εκπαίδευση του activity model με transfer learning από το checkpoint
+# προσβασιμότητας, για έως 200 εποχές με πρόωρη διακοπή (patience=20).
+# Στο τέλος τυπώνεται ο συνολικός χρόνος.
 
 import sys
 import time
@@ -15,7 +15,7 @@ def main():
     model = DeepSTARR2_binary_language(
         length=1001,
         batch_size=64,     # μειώστε σε 32 ή 16 αν προκύψει OOM
-        epoch=200,           # ΦΑΣΗ Α: μόνο 2 εποχές για μέτρηση
+        epoch=200,           # μέγιστο πλήθος εποχών· η πρόωρη διακοπή σταματά νωρίτερα
         patience=20,
         model_name=sys.argv[1] if len(sys.argv) > 1 else "deepstarr2_binary_mine",   # ξεχωριστό όνομα, δεν πειράζει τα δικά τους
     )
